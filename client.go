@@ -65,6 +65,37 @@ type SearchRequest struct {
 	TBS    string `json:"tbs,omitempty"`
 }
 
+// AutocompleteRequest contains the parameters for POST /v1/autocomplete.
+type AutocompleteRequest struct {
+	Q             string `json:"q"`
+	Strategy      string `json:"strategy,omitempty"`
+	GL            string `json:"gl,omitempty"`
+	HL            string `json:"hl,omitempty"`
+	Depth         *int   `json:"depth,omitempty"`
+	Limit         *int   `json:"limit,omitempty"`
+	Timeout       *int   `json:"timeout,omitempty"`
+	IncludeGroups *bool  `json:"includeGroups,omitempty"`
+	NoCache       *bool  `json:"noCache,omitempty"`
+}
+
+// AutocompleteSuggestion represents one suggestion entry.
+type AutocompleteSuggestion struct {
+	Keyword    string `json:"keyword"`
+	Relevance  int    `json:"relevance"`
+	Type       string `json:"type"`
+	SourceType string `json:"sourceType,omitempty"`
+	Group      string `json:"group,omitempty"`
+	Round      int    `json:"round,omitempty"`
+}
+
+// AutocompleteData contains suggestions and optional grouped/tree results.
+type AutocompleteData struct {
+	SeedQuery   string                              `json:"seedQuery"`
+	Suggestions []AutocompleteSuggestion            `json:"suggestions"`
+	Groups      map[string][]AutocompleteSuggestion `json:"groups,omitempty"`
+	Tree        map[string]any                      `json:"tree,omitempty"`
+}
+
 // SearchData contains stable search fields and keeps flexible results as JSON maps.
 type SearchData struct {
 	Engine            string           `json:"engine"`
@@ -123,6 +154,16 @@ func (c *Client) SearchWithIdempotencyKey(ctx context.Context, query SearchReque
 
 func (c *Client) search(ctx context.Context, query SearchRequest, key string) (Envelope[SearchData], error) {
 	return request[SearchData](ctx, c, http.MethodPost, "/v1/search", query, true, key)
+}
+
+// Autocomplete runs a real-time search suggestion or expansion query.
+func (c *Client) Autocomplete(ctx context.Context, query AutocompleteRequest) (Envelope[AutocompleteData], error) {
+	return request[AutocompleteData](ctx, c, http.MethodPost, "/v1/autocomplete", query, true, "")
+}
+
+// AutocompleteWithIdempotencyKey runs autocomplete with an idempotency key.
+func (c *Client) AutocompleteWithIdempotencyKey(ctx context.Context, query AutocompleteRequest, key string) (Envelope[AutocompleteData], error) {
+	return request[AutocompleteData](ctx, c, http.MethodPost, "/v1/autocomplete", query, true, key)
 }
 
 // Engines returns the current engine and search-type capability list.
