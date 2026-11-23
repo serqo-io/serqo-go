@@ -2,7 +2,7 @@
 
 Official Go client for the [Serqo Search API](https://serqo.io). Access real-time Google & Bing search results and keyword suggestions in clean JSON with zero proxy management.
 
-Get **100 free requests** on [serqo.io](https://serqo.io).
+Get **500 free requests** on [serqo.io](https://serqo.io).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/serqo-io/serqo-go.svg)](https://pkg.go.dev/github.com/serqo-io/serqo-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -98,5 +98,5 @@ res, err := client.SearchWithIdempotencyKey(ctx, query, "unique-uuid-key")
 
 - **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs)
 - **API Reference**: [API.md](API.md)
-- **Get API Key (100 Free Credits)**: [https://serqo.io](https://serqo.io)
+- **Get API Key (500 Free Credits)**: [https://serqo.io](https://serqo.io)
 - **License**: MIT
