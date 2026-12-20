@@ -2,7 +2,7 @@
 
 Official Go client for the [Serqo Search API](https://serqo.io). Access real-time Google & Bing search results and keyword suggestions in clean JSON with zero proxy management.
 
-Get **500 free requests** on [serqo.io](https://serqo.io).
+New accounts get **500 one-time credits** on [serqo.io](https://serqo.io).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/serqo-io/serqo-go.svg)](https://pkg.go.dev/github.com/serqo-io/serqo-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -35,7 +35,7 @@ import (
 
 func main() {
     client, err := serqo.NewClient(serqo.Options{
-        APIKey: os.Getenv("SERP_API_KEY"),
+        APIKey: os.Getenv("SERQO_API_KEY"),
     })
     if err != nil {
         log.Fatal(err)
@@ -55,7 +55,7 @@ func main() {
 
     fmt.Printf("Request ID: %s, Found %d results:\n", res.RequestID, len(res.Data.Results))
     for _, item := range res.Data.Results[:3] {
-        fmt.Printf("- %s: %s\n", item["title"], item["link"])
+        fmt.Printf("- %s: %s\n", item["title"], item["url"])
     }
 }
 ```
@@ -63,6 +63,8 @@ func main() {
 ---
 
 ## Real-Time Search Suggestions (Autocomplete)
+
+Supported strategies: `normal`, `direct`, `alphabet`, `questions`, `prepositions`, `intent`, `seo_matrix`, and `deep`.
 
 ```go
 // 26-Letter A-Z Alphabet Soup Expansion
@@ -86,11 +88,21 @@ for _, item := range alphabet.Data.Suggestions[:5] {
 
 ## Safe Retries with Idempotency
 
-To prevent double-charging your account balance on network interruptions, use an idempotency key:
+To prevent double-charging your account balance on network interruptions, reuse the same idempotency key within 24 hours only for identical parameters. Different parameters with the same key return `409 IDEMPOTENCY_KEY_REUSED`.
 
 ```go
-res, err := client.SearchWithIdempotencyKey(ctx, query, "unique-uuid-key")
+res, err := client.SearchWithIdempotencyKey(context.Background(), serqo.SearchRequest{
+    Q:      "open source ai agents",
+    Engine: "google",
+    Type:   "web",
+}, "unique-uuid-key")
 ```
+
+---
+
+## Search notes
+
+Only `desktop` is supported for `Device`, and only `web`, `images`, `videos`, and `news` search types are currently available. Pass both `GL` and `HL` for fixed-market results. `SearchRequest` also accepts `Location`, `Uule`, `Cursor`, `Fields`, and `Mode`; do not combine `Cursor` with `Start`. Each page is billed separately, cache hits consume 0 credits at the default rate, and failed requests are not charged. See [API.md](API.md) for details.
 
 ---
 
@@ -98,5 +110,7 @@ res, err := client.SearchWithIdempotencyKey(ctx, query, "unique-uuid-key")
 
 - **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs)
 - **API Reference**: [API.md](API.md)
-- **Get API Key (500 Free Credits)**: [https://serqo.io](https://serqo.io)
+- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing)
+- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks)
+- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys)
 - **License**: MIT

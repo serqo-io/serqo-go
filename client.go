@@ -54,15 +54,20 @@ type Envelope[T any] struct {
 
 // SearchRequest contains the public fields accepted by POST /v1/search.
 type SearchRequest struct {
-	Q      string `json:"q"`
-	Engine string `json:"engine,omitempty"`
-	Type   string `json:"type,omitempty"`
-	GL     string `json:"gl,omitempty"`
-	HL     string `json:"hl,omitempty"`
-	Device string `json:"device,omitempty"`
-	Start  *int   `json:"start,omitempty"`
-	Safe   string `json:"safe,omitempty"`
-	TBS    string `json:"tbs,omitempty"`
+	Q        string   `json:"q"`
+	Engine   string   `json:"engine,omitempty"`
+	Type     string   `json:"type,omitempty"`
+	GL       string   `json:"gl,omitempty"`
+	HL       string   `json:"hl,omitempty"`
+	Device   string   `json:"device,omitempty"` // Only "desktop" is supported.
+	Location string   `json:"location,omitempty"`
+	Uule     string   `json:"uule,omitempty"`
+	Start    *int     `json:"start,omitempty"`
+	Cursor   string   `json:"cursor,omitempty"` // Opaque cursor; do not combine with Start.
+	Safe     string   `json:"safe,omitempty"`
+	TBS      string   `json:"tbs,omitempty"`
+	Fields   []string `json:"fields,omitempty"`
+	Mode     string   `json:"mode,omitempty"` // auto, fast, or rich for Google web.
 }
 
 // AutocompleteRequest contains the parameters for POST /v1/autocomplete.
