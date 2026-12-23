@@ -121,10 +121,60 @@ type EngineCapability struct {
 	Pagination  string   `json:"pagination"`
 }
 
-// AccountData identifies the account and key without revealing the secret key.
+// AccountData is the snapshot returned by `GET /v1/me`. Account email and role
+// are deprecated fields kept for backward compatibility. Plan is nil when the
+// account has no subscription; Bonus is nil when no unexpired bonus credits remain.
 type AccountData struct {
-	Account map[string]any `json:"account"`
-	Key     map[string]any `json:"key"`
+	Account   map[string]any `json:"account"`
+	Key       map[string]any `json:"key"`
+	Plan      *PlanData      `json:"plan"`
+	Credits   *CreditsData   `json:"credits"`
+	Limits    *LimitsData    `json:"limits"`
+	UpdatedAt string         `json:"updatedAt"`
+}
+
+// PlanData describes the current subscription plan.
+type PlanData struct {
+	ID       string  `json:"id"`
+	Name     string  `json:"name"`
+	Status   string  `json:"status"`
+	RenewsAt *string `json:"renewsAt"`
+}
+
+// CreditsData reports the credit snapshot: available and reserved hold counts
+// plus per-source balances.
+type CreditsData struct {
+	Available    int              `json:"available"`
+	Reserved     int              `json:"reserved"`
+	Subscription SubscriptionData `json:"subscription"`
+	Purchased    PurchasedData    `json:"purchased"`
+	Bonus        *BonusData       `json:"bonus"`
+}
+
+// SubscriptionData describes the plan-credit portion of the balance.
+type SubscriptionData struct {
+	Included  int     `json:"included"`
+	Used      *int    `json:"used"`
+	Remaining int     `json:"remaining"`
+	ExpiresAt *string `json:"expiresAt"`
+}
+
+// PurchasedData reports remaining purchased credits.
+type PurchasedData struct {
+	Remaining int `json:"remaining"`
+}
+
+// BonusData reports remaining bonus credits and their earliest expiry.
+type BonusData struct {
+	Remaining int     `json:"remaining"`
+	ExpiresAt *string `json:"expiresAt"`
+}
+
+// LimitsData reports the effective search rate limit and maximum concurrency
+// for the key used in the request.
+type LimitsData struct {
+	RequestsPerSecond int `json:"requestsPerSecond"`
+	MaxConcurrency    int `json:"maxConcurrency"`
 }
 
 // HealthData is the minimal public health response.
@@ -180,7 +230,10 @@ func (c *Client) Engines(ctx context.Context) (Envelope[struct {
 	}](ctx, c, http.MethodGet, "/v1/engines", nil, true, "")
 }
 
-// Me returns account and API key identifiers associated with this key.
+// Me returns the account snapshot for this key (plan, credit balances and API
+// limits) from `GET /v1/me`. The request is free and does not consume credits.
+// Credit usage headers on search responses are sent by the API but not exposed
+// by this method; read them from the raw HTTP response if needed.
 func (c *Client) Me(ctx context.Context) (Envelope[AccountData], error) {
 	return request[AccountData](ctx, c, http.MethodGet, "/v1/me", nil, true, "")
 }
