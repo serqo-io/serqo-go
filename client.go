@@ -121,9 +121,9 @@ type EngineCapability struct {
 	Pagination  string   `json:"pagination"`
 }
 
-// AccountData is the snapshot returned by `GET /v1/me`. Account email and role
-// are deprecated fields kept for backward compatibility. Plan is nil when the
-// account has no subscription; Bonus is nil when no unexpired bonus credits remain.
+// AccountData is the snapshot returned by `GET /v1/me`. Account carries the
+// account identifiers (id only). Plan is nil when the account has no
+// subscription; Bonus is nil when no unexpired bonus credits remain.
 type AccountData struct {
 	Account   map[string]any `json:"account"`
 	Key       map[string]any `json:"key"`
