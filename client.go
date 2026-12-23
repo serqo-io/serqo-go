@@ -232,8 +232,8 @@ func (c *Client) Engines(ctx context.Context) (Envelope[struct {
 
 // Me returns the account snapshot for this key (plan, credit balances and API
 // limits) from `GET /v1/me`. The request is free and does not consume credits.
-// Credit usage headers on search responses are sent by the API but not exposed
-// by this method; read them from the raw HTTP response if needed.
+// This client returns parsed JSON and does not expose response headers; to read
+// X-Credits-* headers, call the API directly with a raw HTTP client.
 func (c *Client) Me(ctx context.Context) (Envelope[AccountData], error) {
 	return request[AccountData](ctx, c, http.MethodGet, "/v1/me", nil, true, "")
 }
