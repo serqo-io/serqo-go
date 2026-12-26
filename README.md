@@ -1,8 +1,8 @@
 # Serqo Go SDK
 
-Official Go client for the [Serqo Search API](https://serqo.io). Access real-time Google & Bing search results and keyword suggestions in clean JSON with zero proxy management.
+Official Go client for the [Serqo Search API](https://serqo.io?utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_intro). Access real-time Google & Bing search results and keyword suggestions in clean JSON with zero proxy management.
 
-New accounts get **500 one-time credits** on [serqo.io](https://serqo.io).
+New accounts get **500 one-time credits** on [serqo.io](https://serqo.io?utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_signup).
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/serqo-io/serqo-go.svg)](https://pkg.go.dev/github.com/serqo-io/serqo-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -108,9 +108,9 @@ Only `desktop` is supported for `Device`, and only `web`, `images`, `videos`, an
 
 ## Documentation & Support
 
-- **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs)
+- **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs?utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_docs)
 - **API Reference**: [API.md](API.md)
-- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing)
-- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks)
-- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys)
+- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing?utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_pricing)
+- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks?utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_benchmarks)
+- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys&utm_source=github&utm_medium=readme&utm_campaign=sdk-go&utm_content=readme_signup)
 - **License**: MIT
